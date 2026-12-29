@@ -35,6 +35,7 @@ Agregar una dependencia fuera de esta tabla es nivel C (`AGENTS.md` §4).
 | Interactivos | Canvas 2D nativo; Phaser o react-three-fiber solo por ADR | Cliente, bajo demanda |
 | Calidad | Biome, Vitest, Testing Library, Playwright, @axe-core/playwright, Lighthouse CI, dependency-cruiser, gitleaks | Desarrollo y CI |
 | Compilación | `babel-plugin-react-compiler` (lo exige `reactCompiler`), `@tailwindcss/postcss`, `@types/*` | Build |
+| Analítica sin cookies | `@vercel/analytics`, `@vercel/speed-insights` (aprobadas el 29/12/2026) | Cliente, solo en despliegues de Vercel |
 | Datos | Polars, jsonschema, httpx | Pipelines |
 
 MapLibre GL no está aprobado: pesa 269 KB gzip y el sitio no necesita mapas con desplazamiento ni zoom continuo. Su incorporación requiere ADR.
