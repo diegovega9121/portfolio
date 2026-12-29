@@ -2,8 +2,8 @@
 
 ## Fase 1 — Fundamentos (bloquean todas las historias)
 
-- [ ] T001 [P] Contratos comunes, proyecto, artículo y taxonomías con tests → `src/contracts/` · VAL-04, VAL-23
-- [ ] T002 [P] Formato es-PE y tiempo de lectura → `src/lib/format.ts` · VAL-05
+- [x] T001 [P] Contratos comunes, proyecto, artículo y taxonomías con tests → `src/contracts/` · VAL-04, VAL-23
+- [x] T002 [P] Formato es-PE y tiempo de lectura → `src/lib/format.ts` · VAL-05
 - [ ] T003 Adaptador de Content Collections y consultas → `content-collections.ts`, `src/content/` · VAL-03
 - [ ] T004 Taxonomías iniciales → `content/taxonomies/` · VAL-04
 
