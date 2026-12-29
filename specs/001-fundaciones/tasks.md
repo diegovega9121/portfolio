@@ -15,7 +15,7 @@ Formato: `[P]` = paralelizable; `[HUn]` = historia; al final, la prueba que la v
 - [x] T006 [HU1] Cabeceras SEC-01, CSP de ADR-0006, SRI, React Compiler, sin mapas de fuente → `next.config.ts` · VAL-18, VAL-22
 - [x] T007 [HU1] Página `/dev/probe` con isla de prueba para hidratación bajo CSP, excluida de producción (`page.dev.tsx` + `INTERNAL_ROUTES=1`) → `src/app/dev/probe/` · VAL-18, VAL-22
 - [x] T008 [HU1] Test E2E de cabeceras, CSP e hidratación → `tests/e2e/security.spec.ts` · VAL-18
-- [ ] T009 [HU1] Proyecto en Vercel; activar y comprobar protección de previews → `docs/DEPLOYMENT_OPERATIONS.md` · VAL-25
+- [x] T009 [HU1] Proyecto en Vercel; activar y comprobar protección de previews → `docs/DEPLOYMENT_OPERATIONS.md` · VAL-25
 - [ ] T010 [HU1] Confirmar orígenes reales de analítica y ajustar `connect-src` → `next.config.ts` · VAL-18
 
 ## Fase 3 — HU2: límites verificables
@@ -30,8 +30,10 @@ Formato: `[P]` = paralelizable; `[HUn]` = historia; al final, la prueba que la v
 - [x] T018 [P] [HU2] Regla para agentes de no leer ni copiar fuera del repo, en AGENTS.md y en la plantilla de PR → VAL-24
 
 > T013 a T016: comprobadas en GitHub Actions el 29/12/2026 (PR #1).
+>
+> T009 y T019: comprobadas en Vercel el 29/12/2026. Las previews y las URL por despliegue redirigen al inicio de sesión sin entregar contenido (VAL-25); `main` está protegida y Vercel no tiene variables. En producción, las cabeceras llegan completas y la página hidrata en Chromium, Firefox y WebKit sin errores de CSP. SRI: 5 de 6 scripts llevan hash y coincide con lo que sirve el CDN; Next deja sin `integrity` un script `async`. La parte de dominio de VAL-51 queda para cuando exista dominio propio.
 
 ## Fase 4 — Cierre
 
-- [ ] T019 Antes del primer push: buscar a mano los términos de la lista de bloqueo en archivos e historial. Después: rama `main` protegida; solo variables de OPS-05 en Vercel → VAL-51
+- [x] T019 Antes del primer push: buscar a mano los términos de la lista de bloqueo en archivos e historial. Después: rama `main` protegida; solo variables de OPS-05 en Vercel → VAL-51
 - [ ] T020 Ejecutar todas las pruebas de salida y registrar resultados en el PR → VAL-01, VAL-02, VAL-03, VAL-13, VAL-14, VAL-18, VAL-19, VAL-22, VAL-24, VAL-25, VAL-51
