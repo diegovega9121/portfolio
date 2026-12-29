@@ -36,4 +36,4 @@ Formato: `[P]` = paralelizable; `[HUn]` = historia; al final, la prueba que la v
 ## Fase 4 — Cierre
 
 - [x] T019 Antes del primer push: buscar a mano los términos de la lista de bloqueo en archivos e historial. Después: rama `main` protegida; solo variables de OPS-05 en Vercel → VAL-51
-- [ ] T020 Ejecutar todas las pruebas de salida y registrar resultados en el PR → VAL-01, VAL-02, VAL-03, VAL-13, VAL-14, VAL-18, VAL-19, VAL-22, VAL-24, VAL-25, VAL-51
+- [x] T020 Ejecutar todas las pruebas de salida y registrar resultados en el PR → VAL-01, VAL-02, VAL-03, VAL-13, VAL-14, VAL-18, VAL-19, VAL-22, VAL-24, VAL-25, VAL-51
