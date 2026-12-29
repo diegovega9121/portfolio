@@ -34,6 +34,7 @@ Agregar una dependencia fuera de esta tabla es nivel C (`AGENTS.md` §4).
 | Búsqueda | MiniSearch + cmdk | Cliente, al abrir la paleta |
 | Interactivos | Canvas 2D nativo; Phaser o react-three-fiber solo por ADR | Cliente, bajo demanda |
 | Calidad | Biome, Vitest, Testing Library, Playwright, @axe-core/playwright, Lighthouse CI, dependency-cruiser, gitleaks | Desarrollo y CI |
+| Compilación | `babel-plugin-react-compiler` (lo exige `reactCompiler`), `@tailwindcss/postcss`, `@types/*` | Build |
 | Datos | Polars, jsonschema, httpx | Pipelines |
 
 MapLibre GL no está aprobado: pesa 269 KB gzip y el sitio no necesita mapas con desplazamiento ni zoom continuo. Su incorporación requiere ADR.
@@ -50,7 +51,7 @@ MapLibre GL no está aprobado: pesa 269 KB gzip y el sitio no necesita mapas con
 
 ### 4.1 JavaScript
 
-La línea base **B** es el JS de primera carga (gzip, sin el polyfill `nomodule`) de una página sin componentes cliente, medida en la feature 001 con las versiones fijadas. Referencia medida: **134 KB** con Next 16.5.3 y React 19.3.1. B se registra en `budgets.json` y solo cambia al actualizar Next o React, con el valor nuevo en el PR.
+La línea base **B** es el JS de primera carga (gzip, sin el polyfill `nomodule`) de una página sin componentes cliente, medida en la feature 001 con las versiones fijadas. Referencia medida: **133,3 KB** (1 KB = 1 024 bytes) con Next 16.5.3 y React 19.3.1. B se registra en `budgets.json` y solo cambia al actualizar Next o React, con el valor nuevo en el PR.
 
 | ID | Ruta | Presupuesto (gzip) |
 |---|---|---|

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!.claude", "!.specify", "!docs", "!specs", "!**/*.md"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "linter": {
+    "rules": {
+      "security": { "noDangerouslySetInnerHtml": "error" },
+      "suspicious": { "noExplicitAny": "error" }
+    }
+  }
+}

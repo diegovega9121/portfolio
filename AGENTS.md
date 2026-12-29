@@ -60,12 +60,13 @@ Las aprobaciones se concentran en tres momentos (constitución, Artículo IX): l
 ```bash
 pnpm install                 # Node 24 LTS, pnpm 10 (corepack)
 pnpm dev                     # http://localhost:3000
-pnpm build                   # next build (incluye Content Collections)
+pnpm build                   # next build → .next/
+pnpm build:test              # build con rutas internas (/dev/*) → .next-test/
 pnpm check                   # Biome: lint + formato
 pnpm typecheck
-pnpm test                    # Vitest
-pnpm test:e2e                # Playwright sobre build local
-pnpm validate                # contratos, contenido, confidencialidad, límites de módulos
+pnpm test                    # Vitest. Uno solo: pnpm test check-budget -t tolerance
+pnpm test:e2e                # Playwright; requiere antes build y build:test. Uno solo: pnpm test:e2e --project=webkit -g hydrates
+pnpm validate                # límites de módulos (contratos, contenido y confidencialidad se suman en 002)
 pnpm budget                  # presupuestos de JS por ruta sobre el build
 pnpm data:build <slug>       # pipeline Python (uv) → public/data/<slug>/
 pnpm data:check              # reproduce y verifica hashes de todos los datasets
@@ -73,12 +74,15 @@ pnpm contracts:export        # Zod → pipelines/schemas/*.schema.json
 pnpm validate:spec           # coherencia de docs/ (IDs, matriz, pruebas, ADR, enlaces)
 ```
 
+`data:build`, `data:check` y `contracts:export` no existen hasta la feature 005. En Windows, si `corepack enable` pide permisos de administrador, use `corepack pnpm <comando>`. `pnpm validate:spec` necesita Python.
+
 Definición de terminado: `pnpm check && pnpm typecheck && pnpm test && pnpm validate && pnpm build && pnpm budget` en verde, y las pruebas `VAL-*` aplicables del área. Si el PR cambia `docs/`, también `pnpm validate:spec`.
 
 ## 6. Principios
 
 Los principios no negociables están en `.specify/memory/constitution.md` y no se repiten aquí. Recordatorio operativo de los que más se aplican al programar:
 
+- No leas ni copies archivos fuera de este repositorio, ni de `.private/`, salvo que el autor indique la ruta exacta (CONF-03).
 - Ante cualquier duda de confidencialidad, no escribas nada y pregunta (Artículo II).
 - `"use client"` solo en las islas de `docs/ARCHITECTURE.md` §4 (Artículo III).
 - Una pieza nueva no toca el renderizador ni el host (Artículo IV).
@@ -99,3 +103,21 @@ Los principios no negociables están en `.specify/memory/constitution.md` y no s
 - `dangerouslySetInnerHTML`, salvo JSON-LD serializado (`SECURITY_REQUIREMENTS.md` SEC-07).
 - Scripts de terceros en el cliente.
 - Editar archivos generados (`.content-collections/`, `public/data/`, `public/geo/`, `pipelines/schemas/`).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

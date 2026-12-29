@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Coherencia de la especificación SDD: constitución, requisitos, matriz, features (spec/plan/tasks), pruebas, ADR y enlaces."""
-import re, sys, pathlib
+import os, re, sys, pathlib
 sys.stdout.reconfigure(encoding="utf-8")
 root = pathlib.Path(__file__).resolve().parent.parent
 files = list(root.glob("*.md")) + list((root/"docs").rglob("*.md")) + list((root/"specs").rglob("*.md")) + list((root/".specify/memory").rglob("*.md"))
@@ -68,7 +68,10 @@ for p, t in docs.items():
         if not list((root/"docs/adr").glob(f"{a}-*.md")): E.append(f"ADR-{a} sin archivo")
     for link in re.findall(r"\]\(([^)#]+?)(?:#[^)]*)?\)", t):
         if link.startswith("http"): continue
-        if not (p.parent/link).resolve().exists(): E.append(f"Enlace roto {link} en {p.relative_to(root)}")
+        # Antes de tocar el disco: ni esquemas, ni unidades, ni rutas UNC, ni salir del repo
+        target = os.path.normpath(p.parent/link) if not re.search(r"^[A-Za-z][A-Za-z0-9+.-]*:|^/|\\", link) else ""
+        if not target.startswith(str(root) + os.sep): E.append(f"Enlace fuera del repo {link} en {p.relative_to(root)}"); continue
+        if not os.path.exists(target): E.append(f"Enlace roto {link} en {p.relative_to(root)}")
     for name in set(re.findall(r"(?<![-\w/])([A-Z][A-Z_]{3,}\.md)\b", t)):
         if not (list(root.glob(name)) or list((root/"docs").rglob(name)) or list(specs_dir.glob(name))): E.append(f"Documento inexistente {name} en {p.relative_to(root)}")
 print(f"Requisitos: {len(reqs)} · Pruebas: {len(vals)} · Features: {len(features)} · Documentos: {len(docs)}")

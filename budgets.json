@@ -1,0 +1,14 @@
+{
+  "baseline": { "kb": 133.3, "next": "16.5.3", "react": "19.3.1", "measuredAt": "2026-12-29" },
+  "routes": {
+    "/": "B+35",
+    "/_not-found": "B+15",
+    "/_global-error": "B+15",
+    "/proyectos/*": "B+15",
+    "/articulos/*": "B+15",
+    "/sobre-mi": "B+15",
+    "/datos/*": "B+30",
+    "/laboratorio/*": "B+15"
+  },
+  "tolerancePct": 2
+}
