@@ -16,7 +16,7 @@ Formato: `[P]` = paralelizable; `[HUn]` = historia; al final, la prueba que la v
 - [x] T007 [HU1] Página `/dev/probe` con isla de prueba para hidratación bajo CSP, excluida de producción (`page.dev.tsx` + `INTERNAL_ROUTES=1`) → `src/app/dev/probe/` · VAL-18, VAL-22
 - [x] T008 [HU1] Test E2E de cabeceras, CSP e hidratación → `tests/e2e/security.spec.ts` · VAL-18
 - [x] T009 [HU1] Proyecto en Vercel; activar y comprobar protección de previews → `docs/DEPLOYMENT_OPERATIONS.md` · VAL-25
-- [ ] T010 [HU1] Confirmar orígenes reales de analítica y ajustar `connect-src` → `next.config.ts` · VAL-18
+- [x] T010 [HU1] Confirmar orígenes reales de analítica y ajustar `connect-src` → `next.config.ts` · VAL-18
 
 ## Fase 3 — HU2: límites verificables
 
