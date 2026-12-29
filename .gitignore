@@ -1,0 +1,17 @@
+.private/
+node_modules/
+.next/
+.content-collections/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+.vercel/
+.lighthouseci/
+test-results/
+playwright-report/
+coverage/
+pipelines/**/inbox/
+pipelines/**/.cache/
+__pycache__/
+.venv/
