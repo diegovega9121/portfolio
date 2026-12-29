@@ -1,0 +1,44 @@
+{
+  "name": "portfolio",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks || exit 0",
+    "dev": "next dev",
+    "build": "next build",
+    "build:test": "node --env-file=tests/e2e/internal.env node_modules/next/dist/bin/next build",
+    "start": "next start",
+    "check": "biome check --error-on-warnings",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "validate": "depcruise --config .dependency-cruiser.cjs src interactives",
+    "validate:spec": "python scripts/check-traceability.py",
+    "budget": "node scripts/check-budget.ts"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@lhci/cli": "0.18.0",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "babel-plugin-react-compiler": "1.0.0",
+    "dependency-cruiser": "18.9.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

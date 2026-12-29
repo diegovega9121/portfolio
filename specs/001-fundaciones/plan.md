@@ -84,7 +84,7 @@ Método validado en la prueba técnica: después de `next build`, leer el HTML d
 
 ```json
 {
-  "baseline": { "kb": 134, "next": "16.5.3", "react": "19.3.1", "measuredAt": "2026-12-24" },
+  "baseline": { "kb": 133.3, "next": "16.5.3", "react": "19.3.1", "measuredAt": "2026-12-29" },
   "routes": {
     "/": "B+35",
     "/proyectos/*": "B+15", "/articulos/*": "B+15", "/sobre-mi": "B+15",
@@ -125,6 +125,8 @@ Todas las acciones fijadas por SHA; `permissions: contents: read` por defecto.
 
 Página de prueba `/dev/probe` (solo en el build de pruebas, excluida de producción) con una isla que cambia su texto al montarse. Playwright verifica: cabeceras presentes, texto "hidratado", cero mensajes de violación de CSP en consola. Reproduce el experimento de la prueba técnica, así que detecta si una actualización de Next rompe la política.
 
+El build de pruebas va a `.next-test/` (`pnpm build:test`), separado del de producción; el E2E levanta ambos y comprueba que `/dev/probe` responde 404 en el de producción. En `next dev` no se envía la CSP, porque React necesita `eval` en desarrollo.
+
 ### 4.6 Vercel
 
 1. Crear el proyecto conectado al repo público (Hobby).
@@ -136,6 +138,10 @@ Página de prueba `/dev/probe` (solo en el build de pruebas, excluida de producc
 ### 4.7 Spec Kit
 
 Inicializar Spec Kit para Claude Code en el repo existente, conservar `.specify/memory/constitution.md` y las specs ya escritas, y verificar que los comandos `/speckit-*` aparecen en Claude Code.
+
+### 4.8 Hook de pre-commit
+
+`.githooks/pre-commit` ejecuta gitleaks; `prepare` lo activa con `core.hooksPath`, sin dependencias. Si gitleaks no está instalado, avisa y continúa: CI sigue siendo la barrera. La lista de bloqueo automática llega en la feature 002; hasta entonces se revisa a mano antes de cada push (T019).
 
 ## 5. Riesgos
 
