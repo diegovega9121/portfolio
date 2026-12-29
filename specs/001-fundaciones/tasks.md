@@ -22,14 +22,14 @@ Formato: `[P]` = paralelizable; `[HUn]` = historia; al final, la prueba que la v
 
 - [x] T011 [P] [HU2] Reglas de módulos → `.dependency-cruiser.cjs` · VAL-03
 - [x] T012 [P] [HU2] Medición de presupuestos y línea base B → `scripts/check-budget.ts`, `budgets.json` · VAL-14
-- [ ] T013 [P] [HU2] Gitleaks en pre-commit y CI → `.gitleaks.toml` · VAL-19
-- [ ] T014 [HU2] CI: install congelado, check, typecheck, test, build, budget, e2e → `.github/workflows/ci.yml` · VAL-01, VAL-02, VAL-14
-- [ ] T015 [HU2] Seguridad: audit, CodeQL (repo público), acciones por SHA; Dependabot → `.github/workflows/security.yml`, `.github/dependabot.yml` · VAL-19
-- [ ] T016 [HU2] Verificador de especificación en CI → `scripts/check-traceability.py` · VAL-51
+- [x] T013 [P] [HU2] Gitleaks en pre-commit y CI → `.gitleaks.toml` · VAL-19
+- [x] T014 [HU2] CI: install congelado, check, typecheck, test, build, budget, e2e → `.github/workflows/ci.yml` · VAL-01, VAL-02, VAL-14
+- [x] T015 [HU2] Seguridad: audit, CodeQL (repo público), acciones por SHA; Dependabot → `.github/workflows/security.yml`, `.github/dependabot.yml` · VAL-19
+- [x] T016 [HU2] Verificador de especificación en CI → `scripts/check-traceability.py` · VAL-51
 - [x] T017 [P] [HU2] Lighthouse CI contra `next start` local, no contra previews → `lighthouserc.json` · VAL-13
 - [x] T018 [P] [HU2] Regla para agentes de no leer ni copiar fuera del repo, en AGENTS.md y en la plantilla de PR → VAL-24
 
-> T013 a T016: configuración escrita y comprobada en local el 29/12/2026; se marcan cuando los workflows corran en GitHub.
+> T013 a T016: comprobadas en GitHub Actions el 29/12/2026 (PR #1).
 
 ## Fase 4 — Cierre
 

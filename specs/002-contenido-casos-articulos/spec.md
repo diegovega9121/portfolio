@@ -1,6 +1,6 @@
 # Feature 002 — Casos y artículos de punta a punta
 
-- Rama: `002-contenido-casos-articulos` · Release: MVP · Estado: borrador para aprobación · Creada: 2026-12-26
+- Rama: `002-contenido-casos-articulos` · Release: MVP · Estado: **aprobada (29/12/2026)** · Creada: 2026-12-26
 - Requisitos cubiertos: FR-04, FR-05, FR-09, UX-01, UX-03, NFR-I18N-01, NFR-MAINT-03, CONF-01, CONF-02, CONF-04, CONF-05, CONF-06, CONF-07, IP-02, SEO-08, SEO-11, CNT-01, CNT-02, CNT-03, CNT-05, CNT-06
 
 ## Por qué
