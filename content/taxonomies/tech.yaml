@@ -1,0 +1,7 @@
+items:
+  - { slug: python, label: Python, url: https://www.python.org }
+  - { slug: mcp, label: Model Context Protocol, url: https://modelcontextprotocol.io }
+  - { slug: pydantic, label: Pydantic, url: https://docs.pydantic.dev }
+  - { slug: pytest, label: pytest, url: https://docs.pytest.org }
+  - { slug: nextjs, label: Next.js, url: https://nextjs.org }
+  - { slug: typescript, label: TypeScript, url: https://www.typescriptlang.org }

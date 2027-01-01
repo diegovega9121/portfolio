@@ -71,7 +71,7 @@ export const Project = z.object({
 );
 ```
 
-**Cuerpo obligatorio**, verificado en build por encabezados H2 y en este orden: `Pregunta`, `Fuentes`, `Método y validación`, `Hallazgo`, `Implicancia`. Los casos de tipo `sistemas` pueden agregar `Arquitectura` después de `Método y validación`.
+**Cuerpo obligatorio**, verificado en build por encabezados H2 y en este orden: `Pregunta`, `Fuentes`, `Método y validación`, `Hallazgo`, `Implicancia`. Los casos de tipo `sistemas` pueden agregar `Arquitectura` después de `Método y validación`. Ninguna sección puede estar vacía, y `Método y validación` incluye un H3 `Validación` con la comprobación concreta (CNT-02).
 
 ## 3. Artículo — `content/articles/<slug>.mdx`
 
@@ -267,10 +267,12 @@ Las herramientas escritas en React usan el adaptador `mountReact(Component)` de 
 
 ```yaml
 # tech.yaml
-- { slug: nextjs, label: Next.js, url: https://nextjs.org }
-- { slug: python, label: Python, url: https://www.python.org }
+items:
+  - { slug: nextjs, label: Next.js, url: https://nextjs.org }
+  - { slug: python, label: Python, url: https://www.python.org }
 # tags.yaml
-- { slug: presupuesto-publico, label: Presupuesto público }
+items:
+  - { slug: presupuesto-publico, label: Presupuesto público }
 ```
 
 Un slug que no existe en la taxonomía hace fallar el build.

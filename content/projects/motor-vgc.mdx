@@ -1,0 +1,118 @@
+---
+title: Un motor de cálculo para VGC que un asistente de IA puede consultar
+slug: motor-vgc
+summary: Motor en Python que calcula tiradas de daño en Pokémon Champions, tratado como un problema de reglas cambiantes y expuesto a asistentes de IA mediante MCP.
+type: sistemas
+status: activo
+period: { start: 2026-09-22 }
+role: Diseño, desarrollo y validación
+stack: [python, mcp, pydantic, pytest]
+readings:
+  - { label: Escenarios comparables idénticos a la referencia, value: "762", unit: de 762, sourceRef: 0 }
+  - { label: Pruebas automáticas superadas, value: "533", unit: y 1 omitida, sourceRef: 0 }
+  - { label: Regulaciones declaradas como datos, value: "3", sourceRef: 0 }
+  - { label: Herramientas MCP, value: "22", sourceRef: 0 }
+classification: public
+sources:
+  - name: vgc-engine, commit 627fafb
+    url: https://github.com/diegovega9121/vgc-engine/tree/627fafbebd7203da733c1a928f5940759dff7519
+    accessedAt: 2027-01-01
+    license: MIT (código propio)
+  - name: damage-calc, commit eb9c8c1
+    url: https://github.com/smogon/damage-calc/tree/eb9c8c198f731a7ba12f1a2d0453d23e03b0869f
+    accessedAt: 2027-01-01
+    license: MIT
+  - name: Pokémon Showdown
+    url: https://github.com/smogon/pokemon-showdown
+    accessedAt: 2027-01-01
+    license: MIT
+links:
+  repo: https://github.com/diegovega9121/vgc-engine
+  article: especificar-antes-de-delegar
+cover: /images/projects/motor-vgc.svg
+coverAlt: Diagrama del motor. Regulaciones, mecánicas y catálogos entran como datos; el cálculo se usa desde Python, la línea de comandos o un servidor MCP.
+publishedAt: 2027-01-01
+draft: true
+---
+
+## Pregunta
+
+¿Cómo se construye un cálculo fiable cuando las reglas cambian cada pocos meses y quien pregunta puede ser un modelo de lenguaje?
+
+VGC es el formato competitivo de dobles de Pokémon. Decidir bien exige responder preguntas numéricas: si un ataque debilita al rival, con qué probabilidad y quién actúa primero. El resultado depende de estadísticas, objetos, habilidades, clima y redondeos sucesivos. Además, cada regulación cambia qué está permitido y ajusta valores de algunos movimientos.
+
+Un modelo de lenguaje puede explicar esa decisión, pero no es un buen lugar para hacer la cuenta. El motor separa los dos trabajos: el código calcula y el asistente consulta.
+
+## Fuentes
+
+Los datos tienen tres orígenes, declarados en el repositorio:
+
+- **Pokémon Showdown** aporta los metadatos de movimientos y habilidades.
+- **Catálogos públicos del juego** aportan qué Pokémon, movimientos y objetos existen en cada regulación.
+- **damage-calc**, una calculadora de la comunidad, sirve de referencia externa para comparar resultados.
+
+Cada regulación guarda las direcciones de donde salieron sus datos. Esta página no reproduce esos catálogos ni usa imágenes del juego. El proyecto no es oficial y no tiene relación con los titulares de la marca.
+
+## Método y validación
+
+Un golpe no produce un número, sino dieciséis posibles, uno por cada tirada. El motor devuelve las dieciséis, el mínimo, el máximo y la lista de reglas que aplicó:
+
+```python title="Un golpe, con su rastro"
+hit = engine.damage(gardevoir, incineroar, "Hyper Voice")
+
+hit["low"], hit["high"], hit["hp"]  # 69, 82, 202
+hit["field_damage_rules"]           # ("spread",)
+hit["limitations"]                  # ()
+```
+
+El último campo importa tanto como los primeros. Cuando el motor reconoce un efecto que no sabe aplicar, lo declara en `limitations` en vez de devolver un número sin aviso.
+
+### Validación
+
+La prueba principal compara las dieciséis tiradas del motor con las de damage-calc en 797 escenarios guardados en el repositorio. La última comparación sobre la versión pública, del 1 de enero de 2027, dio este resultado:
+
+- 762 escenarios son comparables y los 762 coinciden tirada por tirada.
+- 35 quedan fuera porque las dos herramientas modelan distinto un efecto conocido. La prueba exige nombrar el motivo de cada exclusión.
+
+Esa coincidencia tiene un límite que conviene decir en la misma línea: la muestra no cubre todos los movimientos. Una revisión del 24 de diciembre de 2026 encontró defectos que las pruebas no detectaban. Por ejemplo, Guts solo sube el ataque con quemadura y no con veneno, y Payback usa siempre su potencia base, sin avisar. Están publicados en la [lista de problemas conocidos](https://github.com/diegovega9121/vgc-engine/blob/627fafbebd7203da733c1a928f5940759dff7519/docs/KNOWN_ISSUES.md).
+
+Hay un segundo contraste, independiente de la calculadora: el motor lee los registros de partidas y compara cada golpe observado con el rango que habría previsto. Como el rival solo muestra porcentajes enteros, el resultado es un conjunto de repartos compatibles, no uno solo.
+
+## Arquitectura
+
+La decisión central cabe en una frase: **el motor nunca pregunta en qué regulación está**. Las regulaciones son archivos de datos que se aplican al cargar.
+
+```python title="La regulación se elige fuera del cálculo"
+engine = BattleEngine.for_regulation("REG_M_D")
+```
+
+Al crear el motor se leen los cambios de potencia y se retiran los movimientos prohibidos. Cuando llega el cálculo, ya no queda nada que decidir sobre la regulación.
+
+Cada capa cambia por un motivo distinto:
+
+- **Regulaciones:** legalidad, límites, ajustes y catálogos. Cambian cuando sale una regulación.
+- **Mecánicas:** reglas de objetos, habilidades y movimientos. Cambian cuando aparece un efecto nuevo.
+- **Motor:** estadísticas, redondeos y distribuciones. Cambia si cambia la fórmula.
+- **Adaptadores:** línea de comandos y servidor MCP. Cambian según quién consulta.
+
+Los efectos siguen la misma idea. Las bayas que reducen daño no son ramas en el código, sino entradas con una condición y un multiplicador.
+
+El servidor MCP es un adaptador más. MCP, o Model Context Protocol, es un protocolo para que un asistente use herramientas externas. El servidor recibe la pregunta, valida la entrada y delega en el motor; no contiene fórmulas.
+
+## Hallazgo
+
+Separar reglas y cálculo funcionó: las tres regulaciones incluidas usan el mismo motor y ninguna tiene una rama propia en la fórmula de daño.
+
+Lo que no alcanzó fue medir el éxito con una sola cifra. Una coincidencia total en la muestra convivía con errores en movimientos que la muestra no incluía. La cifra era correcta; la conclusión «el motor es correcto» no lo era.
+
+Por eso la versión pública se presenta como beta y dice qué partes son fiables. Los golpes individuales habituales lo son. Las sesiones de batalla, las distribuciones de dos turnos y los informes de equipo todavía fallan en casos conocidos.
+
+## Implicancia
+
+El patrón sirve fuera del juego. Muchos cálculos dependen de normas que cambian por periodo: tarifas, topes, criterios de elegibilidad. Mi inferencia, a partir de este caso, es que conviene sostener tres decisiones:
+
+1. **La norma es un dato con fecha y fuente.** Cambiarla no debería exigir tocar la fórmula.
+2. **El asistente consulta; el código calcula.** Así el número se puede repetir y auditar sin depender del modelo.
+3. **Lo que el sistema no sabe viaja junto al resultado.** Un aviso explícito evita que alguien confíe en un número incompleto.
+
+La primera decisión es el principio abierto/cerrado, que desarrollo en [el artículo sobre especificar antes de delegar](/articulos/especificar-antes-de-delegar).

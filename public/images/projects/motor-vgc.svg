@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="system-ui, sans-serif">
+  <title>Arquitectura del motor VGC</title>
+  <rect width="1200" height="675" fill="#f6f6f7"/>
+  <g fill="#ffffff" stroke="#76747f" stroke-width="2">
+    <rect x="60" y="80" width="310" height="130" rx="12"/>
+    <rect x="60" y="272" width="310" height="130" rx="12"/>
+    <rect x="60" y="464" width="310" height="130" rx="12"/>
+    <rect x="840" y="80" width="300" height="130" rx="12"/>
+    <rect x="840" y="272" width="300" height="130" rx="12"/>
+    <rect x="840" y="464" width="300" height="130" rx="12"/>
+  </g>
+  <rect x="470" y="210" width="270" height="254" rx="12" fill="#1c4286"/>
+  <g fill="none" stroke="#3a3d44" stroke-width="3">
+    <path d="M370 145C425 145 415 280 460 280"/>
+    <path d="M370 337H460"/>
+    <path d="M370 529C425 529 415 394 460 394"/>
+    <path d="M740 280C795 280 785 145 830 145"/>
+    <path d="M740 337H830"/>
+    <path d="M740 394C795 394 785 529 830 529"/>
+  </g>
+  <g fill="#3a3d44">
+    <path d="M456 272l14 8-14 8zM456 329l14 8-14 8zM456 386l14 8-14 8zM826 137l14 8-14 8zM826 329l14 8-14 8zM826 521l14 8-14 8z"/>
+  </g>
+  <g fill="#111314" font-size="28" font-weight="600">
+    <text x="84" y="138">Regulaciones</text>
+    <text x="84" y="330">Mecánicas</text>
+    <text x="84" y="522">Catálogos</text>
+    <text x="864" y="138">Python</text>
+    <text x="864" y="330">Línea de comandos</text>
+    <text x="864" y="522">Servidor MCP</text>
+  </g>
+  <g fill="#3a3d44" font-size="22">
+    <text x="84" y="176">Legalidad, en JSON</text>
+    <text x="84" y="368">Reglas de efectos, en JSON</text>
+    <text x="84" y="560">Datos, en Markdown</text>
+    <text x="864" y="176">Uso como biblioteca</text>
+    <text x="864" y="368">Informes y auditorías</text>
+    <text x="864" y="560">Asistentes de IA</text>
+  </g>
+  <g fill="#ffffff" text-anchor="middle">
+    <text x="605" y="318" font-size="34" font-weight="600">vgc_engine</text>
+    <text x="605" y="358" font-size="22">Solo cálculo</text>
+    <text x="605" y="390" font-size="22">No conoce regulaciones</text>
+  </g>
+</svg>

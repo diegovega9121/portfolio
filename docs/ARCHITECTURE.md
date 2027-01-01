@@ -63,8 +63,8 @@ Una app, carpetas con reglas de dependencia verificadas por dependency-cruiser (
 ## 5. Contenido
 
 1. El autor escribe en `content/`.
-2. Content Collections valida con los esquemas de `src/contracts` en `dev` y `build`. Un error detiene el build indicando archivo y campo.
-3. Transformaciones en build: tiempo de lectura, índice, Shiki, anclas en encabezados, verificación del orden de secciones de los casos y de las referencias cruzadas (`related`, `links`).
+2. Content Collections valida con los esquemas de `src/contracts` en `dev` y `build`. Content Collections solo avisa y descarta la pieza inválida, así que `scripts/validate.ts` corre antes de `next build` y detiene el build indicando archivo y causa.
+3. Transformaciones en build: tiempo de lectura, índice, Shiki y anclas en encabezados. El orden de secciones, los encabezados, el `alt` y las referencias cruzadas se verifican en `src/content/rules.ts`. Una pieza publicada no puede enlazar a un borrador.
 4. `draft: true` se renderiza en desarrollo y previews, y se excluye de producción, sitemap, RSS y búsqueda.
 
 ## 6. Extensión por registro

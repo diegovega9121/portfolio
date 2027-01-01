@@ -27,7 +27,7 @@ Sitio estático, sin usuarios ni datos personales. Riesgos en orden de impacto: 
 | **CONF-03** | Los agentes no leen ni copian archivos fuera de este repositorio salvo que el autor indique la ruta exacta, y nunca desde repositorios de trabajo para clientes |
 | **CONF-04** | Un caso `anonymized` elimina toda combinación que permita reidentificar (territorio menor que departamento, fecha exacta, actor, sector y evento específico juntos). Se generaliza a región y año, o se usa un caso ilustrativo con datos ficticios declarados |
 | **CONF-05** | Imágenes sin metadatos EXIF, IPTC ni XMP. Sin capturas de herramientas, documentos o pantallas de trabajo |
-| **CONF-06** | Lista de bloqueo de términos sensibles guardada fuera del repo (`~/.config/portfolio/blocklist.txt` en local; secreto de GitHub Actions en CI). Se verifica en pre-commit y en CI sobre `content/`, `public/`, `src/`, `interactives/` y los mensajes de commit |
+| **CONF-06** | Lista de bloqueo de términos sensibles guardada fuera del repo (`~/.config/portfolio/blocklist.txt` en local; secreto `CONFIDENTIALITY_BLOCKLIST` en CI, de Actions y de Dependabot). Se verifica en pre-commit, commit-msg y CI sobre todos los archivos del repo y los mensajes de commit, y cada semana sobre el historial. Sin lista, falla. La salida nunca muestra el término |
 | **CONF-07** | Si algo confidencial llega a un commit local, se reescribe el historial antes del push. Si ya se hizo push, se aplica el procedimiento de incidente (`DEPLOYMENT_OPERATIONS.md` §7) |
 | **CONF-08** | Producción no publica mapas de fuente (`productionBrowserSourceMaps: false`), fixtures ni `/dev/design` |
 

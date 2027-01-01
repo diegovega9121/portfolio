@@ -10,7 +10,11 @@ module.exports = {
     ),
     rule("lib-pure", { path: "^src/lib/" }, { path: "^src/(app|features|ui|viz|content)/" }),
     rule("ui-no-domain", { path: "^src/ui/" }, { path: "^src/(app|features|content|viz)/" }),
-    rule("content-adapter-only", { pathNot: "^src/content/" }, { path: "content-collections" }),
+    rule(
+      "content-adapter-only",
+      { pathNot: "^(src/content|\\.content-collections)/" }, // generated files import each other
+      { path: "content-collections" },
+    ),
     rule(
       "interactives-isolated",
       { path: "^interactives/([^/]+)/" },

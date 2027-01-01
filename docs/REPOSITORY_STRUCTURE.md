@@ -16,7 +16,7 @@ portfolio/
 │   ├── workflows/data.yml          # pipelines (si cambian) y recordatorios programados
 │   ├── dependabot.yml
 │   └── pull_request_template.md    # checklist de confidencialidad y requisitos cubiertos
-├── .githooks/pre-commit            # gitleaks; activado por `prepare` con core.hooksPath
+├── .githooks/{pre-commit,commit-msg} # lista de bloqueo y gitleaks; activados por `prepare` con core.hooksPath
 ├── .private/                       # material local, nunca versionado
 ├── .specify/
 │   ├── memory/constitution.md      # principios (SDD)

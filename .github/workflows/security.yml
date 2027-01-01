@@ -19,6 +19,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: "false"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Blocklist over the full history
+        if: github.event_name == 'schedule'
+        run: node scripts/check-confidentiality.ts --history
+        env:
+          CONFIDENTIALITY_BLOCKLIST: ${{ secrets.CONFIDENTIALITY_BLOCKLIST }}
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10

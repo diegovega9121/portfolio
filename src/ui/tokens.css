@@ -1,0 +1,41 @@
+/* Provisional: the subset of docs/DESIGN_SYSTEM.md that feature 002 needs. Feature 003 completes it. */
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f7;
+  --surface: #ffffff;
+  --surface-hover: #efeff1;
+  --border-subtle: #dedde3;
+  --border-functional: #76747f;
+  --text-primary: #111314;
+  --text-secondary: #3a3d44;
+  --text-muted: #5d606a;
+  --primary: #1c4286;
+  --primary-hover: #15336a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111314;
+    --surface: #1a1c1f;
+    --surface-hover: #232629;
+    --border-subtle: #34373c;
+    --border-functional: #80848c;
+    --text-primary: #f2f2f3;
+    --text-secondary: #c9cacd;
+    --text-muted: #a3a6ac;
+    --primary: #8fa9e0;
+    --primary-hover: #b0c3ea;
+  }
+}
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-functional: var(--border-functional);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --container-reading: 68ch;
+}

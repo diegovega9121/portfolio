@@ -27,6 +27,7 @@ Agregar una dependencia fuera de esta tabla es nivel C (`AGENTS.md` §4).
 | Animación | Motion | Cliente, solo en islas |
 | Iconos | lucide-react | Servidor |
 | Fuentes | `next/font` (Geist, Geist Mono, Newsreader) | Build |
+| Contenido (ADR-0003) | `@content-collections/core`, `/next` y `/mdx` | Build |
 | Código | Shiki vía rehype-pretty-code | Build |
 | Gráficos | Observable Plot + linkedom | Build (SVG); cliente bajo demanda al filtrar |
 | Mapas | d3-geo + topojson-client | Build (SVG) |
