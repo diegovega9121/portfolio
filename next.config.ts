@@ -1,3 +1,4 @@
+import { withContentCollections } from "@content-collections/next";
 import type { NextConfig } from "next";
 
 const internalRoutes = process.env.INTERNAL_ROUTES === "1";
@@ -56,4 +57,5 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Must wrap last: it starts the content build
+export default withContentCollections(nextConfig);

@@ -1,0 +1,2 @@
+#!/bin/sh
+exec node scripts/check-confidentiality.ts --message "$1"

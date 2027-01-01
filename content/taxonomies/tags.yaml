@@ -1,0 +1,5 @@
+items:
+  - { slug: agentes-de-codigo, label: Agentes de código }
+  - { slug: arquitectura-de-software, label: Arquitectura de software }
+  - { slug: desarrollo-por-especificacion, label: Desarrollo por especificación }
+  - { slug: validacion, label: Validación }

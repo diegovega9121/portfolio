@@ -20,6 +20,7 @@
       }
     ],
     "paths": {
+      "content-collections": ["./.content-collections/generated"],
       "@/interactives/*": ["./interactives/*"],
       "@/*": ["./src/*"]
     },

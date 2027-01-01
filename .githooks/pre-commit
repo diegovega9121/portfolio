@@ -1,4 +1,5 @@
 #!/bin/sh
+node scripts/check-confidentiality.ts --staged || exit 1
 if ! command -v gitleaks >/dev/null 2>&1; then
   echo "aviso: gitleaks no está instalado; el escaneo de secretos queda solo en CI" >&2
   exit 0
