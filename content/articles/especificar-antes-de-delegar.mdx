@@ -1,0 +1,133 @@
+---
+title: Especificar antes de delegar en agentes de código
+slug: especificar-antes-de-delegar
+description: Cómo combino desarrollo por especificación y el principio abierto/cerrado para que un agente de código avance sin decidir por mí, con ejemplos de este sitio.
+tags: [agentes-de-codigo, desarrollo-por-especificacion, arquitectura-de-software, validacion]
+pillar: sistemas-ia
+publishedAt: 2027-01-01
+related:
+  - { kind: project, slug: motor-vgc }
+sources:
+  - name: Repositorio de este sitio
+    url: https://github.com/diegovega9121/portfolio
+    accessedAt: 2027-01-01
+    license: MIT
+  - name: GitHub Spec Kit
+    url: https://github.com/github/spec-kit
+    accessedAt: 2027-01-01
+    license: MIT
+  - name: vgc-engine, commit 627fafb
+    url: https://github.com/diegovega9121/vgc-engine/tree/627fafbebd7203da733c1a928f5940759dff7519
+    accessedAt: 2027-01-01
+    license: MIT
+draft: true
+---
+
+Un agente de código escribe rápido. Lo difícil es saber si lo que escribió es lo que hacía falta. En este sitio uso dos ideas para reducir esa duda: escribir la especificación antes que el código y diseñar los puntos por donde el proyecto puede crecer.
+
+La primera idea limita **qué** se construye. La segunda limita **dónde** se toca. Ninguna garantiza que el resultado sea correcto; para eso hace falta una tercera pieza, que son las comprobaciones que fallan solas.
+
+Todos los ejemplos salen de dos repositorios públicos: el de este sitio y el de un motor de cálculo.
+
+## Qué se pierde al delegar sin especificar
+
+Cuando pido un cambio en una conversación, parte de la decisión queda en mi cabeza. El agente completa lo que falta con supuestos razonables. El problema no es que los supuestos sean malos, sino que no quedan escritos en ningún lugar donde pueda revisarlos.
+
+El desarrollo por especificación, o SDD por sus siglas en inglés, mueve esa decisión a un archivo. Aquí cada funcionalidad tiene tres:
+
+- `spec.md` dice qué se necesita y por qué, sin tecnología.
+- `plan.md` dice cómo se hará.
+- `tasks.md` divide el plan en pasos, cada uno con la prueba que lo valida.
+
+Yo apruebo el primero. Los otros dos los puede redactar el agente, porque se derivan de algo que ya acepté.
+
+Por encima hay una constitución: un documento corto con principios que ninguna funcionalidad puede contradecir. El segundo, por ejemplo, dice que lo confidencial no entra al repositorio ni como borrador.
+
+<MarginNote>
+El repositorio usa Spec Kit, un conjunto de plantillas y comandos de GitHub para este flujo. El método no depende de la herramienta: bastan tres archivos y la disciplina de respetarlos.
+</MarginNote>
+
+## Autonomía por niveles
+
+Una especificación aprobada no responde a una pregunta práctica: cuándo debe detenerse el agente. Preguntar por todo cansa y termina en aprobaciones automáticas. No preguntar nunca es peor.
+
+Separé los cambios según lo difícil que resulta revertirlos:
+
+- **Nivel A, autónomo.** Implementar tareas aprobadas, escribir pruebas, corregir errores.
+- **Nivel B, autónomo con registro.** Redactar planes o agregar campos opcionales, siempre que el documento correspondiente se actualice en el mismo cambio.
+- **Nivel C, requiere aprobación.** Cambiar el alcance, sumar dependencias fuera de la lista, tocar la política de seguridad o gastar dinero.
+
+La regla completa está en el archivo que el agente lee al comenzar. Así el límite no depende de que yo lo recuerde en cada conversación.
+
+## Abierto a extensión, cerrado a modificación
+
+El principio abierto/cerrado es anterior a los agentes: un módulo debería poder ampliarse sin modificar lo que ya funciona. Con un agente gana un uso adicional, porque reduce la cantidad de código que un cambio rutinario puede romper.
+
+El motor de cálculo es el ejemplo más claro. Cada regulación del juego es un archivo de datos:
+
+```json title="data/regulations/reg_m_d.json (fragmento)"
+{
+  "regulation_id": "REG_M_D",
+  "valid_from": "2026-12-02T02:00:00Z",
+  "max_mega_count": 1,
+  "move_power_overrides": {
+    "Slash": 80,
+    "Snipe Shot": 85
+  }
+}
+```
+
+Agregar una regulación es agregar un archivo como ese. La fórmula de daño no cambia, así que tampoco hay que volver a revisarla.
+
+En este sitio, publicar un caso es agregar un archivo de texto en una carpeta. La página que lo muestra no se entera. La constitución lo convierte en regla: si una extensión obliga a tocar el núcleo, el trabajo se detiene y se propone una decisión de arquitectura.
+
+Esa detención es útil. Señala que el punto de extensión estaba mal elegido, y es mejor descubrirlo ahí que después de tres parches.
+
+## Una regla que no falla es un comentario
+
+Un documento que dice «este módulo no debe importar aquel» depende de que alguien lo lea. Una prueba que falla, no. Por eso las reglas importantes de este repositorio se ejecutan:
+
+```js title=".dependency-cruiser.cjs (fragmento)"
+rule(
+  "ui-no-domain",
+  { path: "^src/ui/" },
+  { path: "^src/(app|features|content|viz)/" },
+),
+```
+
+Si un componente visual importa contenido, la validación falla con el nombre de la regla y el archivo. Lo mismo ocurre si una página supera su presupuesto de JavaScript, si un caso presenta sus secciones en otro orden o si un texto contiene un término de mi lista de bloqueo.
+
+Cada regla se prueba también al revés. No basta con ver que pasa; hay que comprobar que rechaza un caso malo. Una regla que nunca ha fallado puede estar bien o puede no estar mirando nada.
+
+También se comprueba la propia especificación. Un script revisa que cada uno de los 109 requisitos tenga una prueba asociada y que ninguna referencia apunte a algo inexistente.
+
+## Donde la especificación se equivocó
+
+Especificar no evita errores. Los vuelve visibles antes, o al menos les da un lugar donde corregirse. Tres casos de este sitio:
+
+1. **Una ruta que nunca habría existido.** La especificación pedía una página interna en `/_design`. En Next.js, una carpeta que empieza con guion bajo es privada y no genera ruta. Se detectó al revisar el documento, antes de programar.
+2. **Una cabecera de seguridad incompatible con las pruebas locales.** Una directiva obligaba a usar conexiones seguras, y WebKit la aplica también al servidor local. Ahora solo se envía en los despliegues y el motivo quedó en el registro de decisiones.
+3. **Un control que no controlaba.** La arquitectura afirmaba que un error en el contenido detendría la construcción del sitio. Al implementarlo, la biblioteca solo mostraba un aviso y descartaba la pieza. El sitio se habría publicado incompleto y en verde.
+
+El tercero es el más instructivo. El documento era claro, razonable y falso. Solo se descubrió al leer qué hacía la biblioteca con un error. La corrección fue doble: una validación propia que corre antes de construir y un cambio en el documento.
+
+De ahí sale la regla que más uso: si la implementación demuestra que la especificación estaba mal, primero se corrige la especificación y después el código, en el mismo cambio.
+
+## Lo que este método no resuelve
+
+Tiene costos. Este repositorio tenía 109 requisitos escritos antes de publicar su primer artículo. Para un experimento de una tarde sería un exceso.
+
+Tampoco garantiza calidad. Una especificación precisa puede describir algo que nadie necesita, y un agente la cumplirá al pie de la letra. Y una prueba solo cubre lo que alguien pensó en comprobar: el motor de cálculo coincidía con su referencia en toda la muestra comparable y aun así tenía errores fuera de ella, como cuento en [el caso del motor](/proyectos/motor-vgc).
+
+No tengo una medición que compare este flujo con otro. Lo que puedo mostrar es el historial: qué se decidió, qué falló y cuándo se corrigió. Mi opinión es que ese rastro justifica el esfuerzo en proyectos que otra persona, u otro agente, tendrá que continuar.
+
+## Por dónde empezar
+
+Si trabajas con agentes y no tienes nada de esto, no hace falta adoptar el método completo. En orden de utilidad, empezaría así:
+
+1. Escribe qué puede hacer el agente sin preguntar y qué no.
+2. Antes de cada cambio grande, escribe qué debe cumplirse para darlo por terminado.
+3. Convierte en una prueba la regla que más veces has tenido que repetir.
+4. Busca el archivo que se modifica en casi todos los cambios. Suele ser el punto donde falta una extensión.
+
+El orden importa menos que el principio común: lo que no está escrito lo decide otro.
