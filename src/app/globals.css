@@ -1,1 +1,65 @@
 @import "tailwindcss";
+@import "../ui/tokens.css";
+
+@layer base {
+  body {
+    @apply bg-bg text-text-primary;
+  }
+  a {
+    @apply text-primary underline underline-offset-4 hover:text-primary-hover;
+  }
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+/* Body of cases and articles: MDX output has no class names of its own */
+@layer components {
+  @media (scripting: none) {
+    .noscript-hidden {
+      display: none;
+    }
+  }
+  .prose {
+    @apply text-lg leading-relaxed;
+  }
+  .prose > * + * {
+    @apply mt-5;
+  }
+  .prose > h2 {
+    @apply mt-12 scroll-mt-6 text-2xl font-medium;
+  }
+  .prose > h3 {
+    @apply mt-8 scroll-mt-6 text-lg font-semibold;
+  }
+  .prose ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .prose ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  .prose :not(pre) > code {
+    @apply rounded bg-surface-hover px-1 py-0.5 text-[0.875em];
+    overflow-wrap: anywhere;
+  }
+  .prose pre {
+    @apply overflow-x-auto rounded-md border border-border-subtle bg-surface p-4 text-sm leading-6;
+  }
+  .prose pre span {
+    color: var(--shiki-light);
+  }
+  @media (prefers-color-scheme: dark) {
+    .prose pre span {
+      color: var(--shiki-dark);
+    }
+  }
+  .case {
+    counter-reset: section;
+  }
+  .case > h2::before {
+    counter-increment: section;
+    content: counter(section, decimal-leading-zero) " ";
+    @apply font-mono text-base text-text-muted;
+  }
+}

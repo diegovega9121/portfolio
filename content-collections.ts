@@ -61,7 +61,7 @@ const projects = defineCollection({
   name: "projects",
   directory: `${root}/projects`,
   include: "*.mdx",
-  schema: Project,
+  schema: Project.safeExtend({ content: z.string() }),
   transform: async (document, context) =>
     document.draft && !includeDrafts
       ? context.skip("borrador")
@@ -76,7 +76,7 @@ const articles = defineCollection({
   name: "articles",
   directory: `${root}/articles`,
   include: "*.mdx",
-  schema: Article,
+  schema: Article.extend({ content: z.string() }),
   transform: async (document, context) =>
     document.draft && !includeDrafts
       ? context.skip("borrador")

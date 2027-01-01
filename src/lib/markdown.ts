@@ -1,8 +1,8 @@
-export interface Heading {
+export type Heading = {
   depth: number;
   text: string;
   id: string;
-}
+};
 
 export function slugify(text: string): string {
   return text

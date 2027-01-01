@@ -66,7 +66,7 @@ pnpm check                   # Biome: lint + formato
 pnpm typecheck
 pnpm test                    # Vitest. Uno solo: pnpm test check-budget -t tolerance
 pnpm test:e2e                # Playwright; requiere antes build y build:test. Uno solo: pnpm test:e2e --project=webkit -g hydrates
-pnpm validate                # límites de módulos (contratos, contenido y confidencialidad se suman en 002)
+pnpm validate                # contenido, límites de módulos, metadatos de imágenes y lista de bloqueo
 pnpm budget                  # presupuestos de JS por ruta sobre el build
 pnpm data:build <slug>       # pipeline Python (uv) → public/data/<slug>/
 pnpm data:check              # reproduce y verifica hashes de todos los datasets

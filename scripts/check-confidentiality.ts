@@ -41,7 +41,10 @@ export function findBlocked(text: string, terms: RegExp[]): { term: number; line
 }
 
 const git = (...args: string[]) =>
-  execFileSync("git", args, { encoding: "utf8", maxBuffer: 1024 ** 3 });
+  execFileSync("git", ["-c", "core.quotePath=false", ...args], {
+    encoding: "utf8",
+    maxBuffer: 1024 ** 3,
+  });
 const gitList = (...args: string[]) =>
   git(...args, "-z")
     .split("\0")
@@ -77,18 +80,24 @@ function main(): void {
       if (existsSync(file)) sources.push([file, readFileSync(file, "utf8")]);
     sources.push(["mensajes de commit", git("log", "--format=%B")]);
     if (mode === "--history")
-      sources.push(["historial", git("log", "--all", "--format=%B", "-p", "--text")]);
+      sources.push([
+        "historial",
+        // -m shows what merges changed; without diff marks a term split across lines still matches
+        git("log", "--all", "-m", "-p", "--text", "--format=%B").replace(/^[+\- ]/gm, ""),
+      ]);
   }
 
   let found = 0;
-  for (const [name, text] of sources) {
+  for (const [i, [name, text]] of sources.entries()) {
+    // A blocked file name must not reach the log either
+    const label = findBlocked(name, terms).length > 0 ? `archivo n.º ${i + 1}` : name;
     for (const { term } of findBlocked(name, terms)) {
       found++;
-      console.error(`bloqueado  nombre de archivo  término n.º ${term}`);
+      console.error(`bloqueado  ${label} (en su nombre)  término n.º ${term}`);
     }
     for (const { term, line } of findBlocked(text, terms)) {
       found++;
-      console.error(`bloqueado  ${name}:${line}  término n.º ${term}`);
+      console.error(`bloqueado  ${label}:${line}  término n.º ${term}`);
     }
   }
   if (found > 0) process.exitCode = 1;
